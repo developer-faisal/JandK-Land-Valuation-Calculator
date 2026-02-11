@@ -7,173 +7,74 @@
     <link rel="shortcut icon" href="Icon/ic.png" type="image/x-icon" />
     <link rel="stylesheet" href="CSS/style.css" />
     <title>LandMetric Master</title>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-J5NM36N2FS"
-    ></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-J5NM36N2FS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
       gtag("js", new Date());
-
       gtag("config", "G-J5NM36N2FS");
     </script>
   </head>
   <body>
-    <header>
-      <h2 class="top-head-jk">LandMetric Master</h2>
-      <p class="top-head">
-        Simplify Property Transactions with Accurate Land Measurement Conversion
-        and Transaction Fee Calculation
-      </p>
+    <header class="site-header">
+      <h1 class="top-head-jk">LandMetric Master</h1>
+      <p class="top-head">Simplify property transactions with accurate land measurement conversion and transaction fee calculation.</p>
       <h4 class="devinfo">
         Developed by :
         <a href="https://www.linkedin.com/in/dev-faisal/">Faisal Farooq</a>
       </h4>
     </header>
-    <div class="container">
-      <div id="navigation">
+
+    <main class="container">
+      <nav id="navigation" aria-label="Primary">
         <p><a href="/index.html">Home</a></p>
         <p><a href="/converter.html">Converter</a></p>
-      </div>
-      <br />
-      <form action="#" class="form">
-        <label>Type of Deed</label>
+      </nav>
 
+      <form action="#" class="form card">
+        <label>Type of Deed</label>
         <select id="typeOfDeed">
           <option value="sale">Conveyance/Sale deed</option>
           <option value="gift">Gift Deed</option>
           <option value="rent">Rent/Lease</option>
         </select>
 
-        <h3 class="head">Write Land Info</h3>
+        <h3 class="head">Land Information</h3>
 
         <div class="rent">
           <label>Lease Period in Years <span id="required">*</span></label>
-          <input
-            id="LeaseinYears"
-            type="text"
-            placeholder="Years"
-            min="0"
-            ;
-            required
-            inputmode="decimal"
-            autofocus
-            autocomplete="off"
-            minlength="0"
-            maxlength="3"
-            ;
-          />
+          <input id="LeaseinYears" type="text" placeholder="Years" required inputmode="decimal" autocomplete="off" maxlength="3" />
+
           <label>Annual rent <span id="required">*</span></label>
-          <input
-            id="annualRent"
-            type="text"
-            placeholder="Rent Amount"
-            min="0"
-            ;
-            required
-            inputmode="decimal"
-            autocomplete="off"
-            minlength="0"
-            maxlength="8"
-            ;
-          />
+          <input id="annualRent" type="text" placeholder="Rent Amount" required inputmode="decimal" autocomplete="off" maxlength="8" />
         </div>
+
         <div class="other-rent">
           <label>Rate Per Kanal <span id="required">*</span></label>
-          <input
-            id="perKanalRate"
-            type="text"
-            placeholder="Govt Rate of Per Kanal"
-            min="0"
-            ;
-            required
-            inputmode="decimal"
-            autofocus
-            autocomplete="off"
-            minlength="0"
-            maxlength="7"
-            ;
-          />
+          <input id="perKanalRate" type="text" placeholder="Govt Rate of Per Kanal" required inputmode="decimal" autocomplete="off" maxlength="7" />
 
           <label>If Valuation</label>
-          <input
-            id="valuation-input"
-            type="text"
-            placeholder="Valuation of Trees or Structure"
-            minlength="0"
-            ;
-            inputmode="decimal"
-            autocomplete="off"
-            maxlength="7"
-            ;
-          />
+          <input id="valuation-input" type="text" placeholder="Valuation of Trees or Structure" inputmode="decimal" autocomplete="off" maxlength="7" />
 
           <label>Kanal</label>
-          <input
-            id="kanal"
-            type="text"
-            placeholder="Enter Kanal"
-            minlength="0"
-            ;
-            inputmode="decimal"
-            autocomplete="off"
-            maxlength="4"
-            ;
-          />
+          <input id="kanal" type="text" placeholder="Enter Kanal" inputmode="decimal" autocomplete="off" maxlength="4" />
 
           <label>Marla</label>
-          <input
-            id="marla"
-            type="text"
-            placeholder="Enter Marla"
-            inputmode="decimal"
-            minlength="0"
-            ;
-            autocomplete="off"
-            maxlength="5"
-          />
+          <input id="marla" type="text" placeholder="Enter Marla" inputmode="decimal" autocomplete="off" maxlength="5" />
 
           <label>Sirsai</label>
-          <input
-            id="sirsai"
-            type="text"
-            placeholder="Enter Sirsai"
-            minlength="0"
-            ;
-            inputmode="decimal"
-            autocomplete="off"
-            maxlength="8"
-          />
+          <input id="sirsai" type="text" placeholder="Enter Sirsai" inputmode="decimal" autocomplete="off" maxlength="8" />
 
           <label>Square Feet</label>
-          <input
-            id="sqft"
-            type="text"
-            placeholder="Enter Square Feet"
-            minlength="0"
-            ;
-            inputmode="decimal"
-            autocomplete="off"
-            maxlength="8"
-          />
+          <input id="sqft" type="text" placeholder="Enter Square Feet" inputmode="decimal" autocomplete="off" maxlength="8" />
         </div>
-        <label>Service Charges</label>
-        <input
-          id="ServiceCharges"
-          type="text"
-          placeholder="Enter Service Charges"
-          minlength="0"
-          ;
-          inputmode="decimal"
-          autocomplete="off"
-          maxlength="6"
-        />
 
-        <label for>Choose Gender</label>
+        <label>Service Charges</label>
+        <input id="ServiceCharges" type="text" placeholder="Enter Service Charges" inputmode="decimal" autocomplete="off" maxlength="6" />
+
+        <label>Choose Gender</label>
         <select id="gender">
           <option value="Male">Male</option>
           <option value="Female">Female</option>
@@ -181,7 +82,7 @@
         </select>
 
         <button type="submit" id="calBtn">Calculate</button>
-        <h4 class="devinfo">For any Queries Call <b>+91 9622827634</b></h4>
+        <h4 class="devinfo">Need help? Please connect through LinkedIn.</h4>
       </form>
 
       <div class="all-tables" id="all-tables">
@@ -218,10 +119,10 @@
             <td id="valuation">0</td>
           </tr>
           <tr>
-            <th colspan="3">Consideration</th>
+            <th colspan="2">Consideration</th>
           </tr>
           <tr>
-            <td colspan="3" id="consideration">0</td>
+            <td colspan="2" id="consideration">0</td>
           </tr>
         </table>
 
@@ -235,26 +136,25 @@
             <td id="Registration">0</td>
           </tr>
           <tr>
-            <th colspan="3">Service Charges</th>
+            <th colspan="2">Service Charges</th>
           </tr>
           <tr>
-            <td colspan="3" id="Charge">0</td>
+            <td colspan="2" id="Charge">0</td>
           </tr>
-
           <tr>
-            <th colspan="3">Total Amount</th>
+            <th colspan="2">Total Amount</th>
           </tr>
-
           <tr>
-            <td colspan="3" id="totalAmountPaid">0</td>
+            <td colspan="2" id="totalAmountPaid">0</td>
           </tr>
         </table>
         <button id="shareBtn">Share</button>
       </div>
-    </div>
+    </main>
+
     <div id="backgroundOverlay"></div>
     <div id="backgroundOverlayNew"></div>
-    <!-- rent info popUp -->
+
     <div class="rent-tables" id="rent-tables">
       <button type="reset" id="Newreset">&#10006;</button>
       <h2 class="result">Result</h2>
@@ -280,22 +180,21 @@
           <td id="rentRegistration">0</td>
         </tr>
         <tr>
-          <th colspan="3">Service Charges</th>
+          <th colspan="2">Service Charges</th>
         </tr>
         <tr>
-          <td colspan="3" id="rentCharge">0</td>
+          <td colspan="2" id="rentCharge">0</td>
         </tr>
-
         <tr>
-          <th colspan="3">Total Amount</th>
+          <th colspan="2">Total Amount</th>
         </tr>
-
         <tr>
-          <td colspan="3" id="renttotalAmountPaid">0</td>
+          <td colspan="2" id="renttotalAmountPaid">0</td>
         </tr>
       </table>
     </div>
+
     <script src="/JS/script.js" defer></script>
-    <script src="/JS/rent.js"></script>
+    <script src="/JS/rent.js" defer></script>
   </body>
 </html>
