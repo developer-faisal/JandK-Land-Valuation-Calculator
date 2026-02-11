@@ -5,31 +5,54 @@ const years = document.getElementById("LeaseinYears");
 const rentInput = document.getElementById("annualRent");
 const gender = document.getElementById("gender");
 const calBtn = document.getElementById("calBtn");
+const serviceCharges = document.getElementById("ServiceCharges");
 const popupContainer = document.querySelector("#rent-tables");
 const backgroundOverlay = document.querySelector("#backgroundOverlayNew");
 const resetBtn = document.querySelector("#Newreset");
 
-otherRent.style.display = "flex";
-rent.style.display = "none";
+function setRentMode(isRent) {
+  rent.style.display = isRent ? "grid" : "none";
+  otherRent.style.display = isRent ? "none" : "grid";
+}
 
-typeOfDeed.addEventListener("change", () => {
-  const isRent = typeOfDeed.value === "rent";
-  rent.style.display = isRent ? "flex" : "none";
-  otherRent.style.display = isRent ? "none" : "flex";
-});
+function toggleRentModal(show) {
+  if (show) {
+    popupContainer.style.display = "flex";
+    backgroundOverlay.style.display = "block";
+    popupContainer.style.opacity = "1";
+    popupContainer.style.visibility = "visible";
+    backgroundOverlay.style.opacity = "1";
+    backgroundOverlay.style.visibility = "visible";
+    return;
+  }
 
-resetBtn.addEventListener("click", () => {
   popupContainer.style.opacity = "0";
   popupContainer.style.visibility = "hidden";
   backgroundOverlay.style.opacity = "0";
   backgroundOverlay.style.visibility = "hidden";
+}
+
+setRentMode(false);
+
+typeOfDeed.addEventListener("change", () => {
+  setRentMode(typeOfDeed.value === "rent");
+});
+
+resetBtn.addEventListener("click", () => {
+  toggleRentModal(false);
 });
 
 calBtn.addEventListener("click", () => {
+  if (typeOfDeed.value !== "rent") {
+    return;
+  }
+
   const annualRent = parseFloat(rentInput.value) || 0;
   const leaseYears = parseInt(years.value, 10) || 0;
 
-  if (typeOfDeed.value !== "rent") {
+  if (annualRent <= 0) {
+    years.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
 
@@ -49,20 +72,7 @@ calBtn.addEventListener("click", () => {
     eStamp = annualRent * 10 * per;
   }
 
-  const serviceCharge = parseFloat(document.getElementById("ServiceCharges").value) || 0;
-
-  if (annualRent <= 0) {
-    years.focus();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
-
-  popupContainer.style.display = "flex";
-  backgroundOverlay.style.display = "block";
-  popupContainer.style.opacity = "1";
-  popupContainer.style.visibility = "visible";
-  backgroundOverlay.style.opacity = "1";
-  backgroundOverlay.style.visibility = "visible";
+  const serviceCharge = parseFloat(serviceCharges.value) || 0;
 
   eStamp = Math.round(eStamp);
   regFee = parseInt(roundToNearestTen(regFee), 10);
@@ -75,6 +85,8 @@ calBtn.addEventListener("click", () => {
   document.getElementById("rentRegistration").innerText = formatNumberWithCommas(regFee);
   document.getElementById("rentCharge").innerText = formatNumberWithCommas(serviceCharge);
   document.getElementById("renttotalAmountPaid").innerText = formatNumberWithCommas(totalAmountToBePaid);
+
+  toggleRentModal(true);
 });
 
 function roundToNearestTen(number) {
