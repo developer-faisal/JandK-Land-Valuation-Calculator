@@ -86,6 +86,21 @@ calBtn.addEventListener("click", () => {
   document.getElementById("rentCharge").innerText = formatNumberWithCommas(serviceCharge);
   document.getElementById("renttotalAmountPaid").innerText = formatNumberWithCommas(totalAmountToBePaid);
 
+  saveRentCalculationLog({
+    deedType: "rent",
+    gender: gender.value,
+    inputs: {
+      leaseYears,
+      annualRent,
+      serviceCharge,
+    },
+    results: {
+      estamp: finalEstamp,
+      registrationFee: regFee,
+      totalAmountToBePaid,
+    },
+  });
+
   toggleRentModal(true);
 });
 
@@ -102,4 +117,21 @@ function formatNumberWithCommas(number) {
       maximumFractionDigits: 2,
     })
     .replace(/\.00$/, "");
+}
+
+async function saveRentCalculationLog(logPayload) {
+  try {
+    await fetch("/api/logs", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...logPayload,
+        calculatedBy: navigator.userAgent || "Unknown User",
+      }),
+    });
+  } catch (error) {
+    console.error("Unable to save rent calculation log", error);
+  }
 }

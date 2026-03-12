@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View saved valuation calculation logs from SQLite database." />
+    <link rel="shortcut icon" href="Icon/ic.png" type="image/x-icon" />
+    <link rel="stylesheet" href="CSS/style.css" />
+    <title>Logs | LandMetric Master</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="top-head-jk">LandMetric Master</h1>
+      <p class="top-head">View who calculated, what inputs were used, and the calculated output history.</p>
+    </header>
+
+    <main class="converter-page">
+      <nav id="navigation" aria-label="Primary">
+        <a class="nav-link" href="/index.html">Home</a>
+        <a class="nav-link" href="/converter.html">Converter</a>
+        <a class="nav-link active" href="/logs.html" aria-current="page">Logs</a>
+      </nav>
+
+      <section class="card form logs-section">
+        <div class="logs-header-row">
+          <h2 class="head">Calculation Logs</h2>
+          <button id="refreshLogs" class="converter-btn" type="button">Refresh</button>
+        </div>
+        <p id="logsStatus">Loading logs...</p>
+        <div class="logs-table-wrap">
+          <table class="table" id="logsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Calculated By</th>
+                <th>Gender</th>
+                <th>Inputs</th>
+                <th>Results</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/JS/logs.js" defer></script>
+  </body>
+</html>

@@ -15,9 +15,13 @@ document.addEventListener("DOMContentLoaded", () => {
   calBtn.addEventListener("click", function (event) {
     event.preventDefault();
 
+    if (typeOfDeed.value === "rent") {
+      return;
+    }
+
     const landValues = calculateLandValues();
     const deedPercentages = getDeedPercentages(typeOfDeed.value, gender.value);
-    valuation = parseInt(document.getElementById("valuation-input").value) || 0;
+    valuation = parseInt(document.getElementById("valuation-input").value, 10) || 0;
 
     result =
       landValues.kanalValue +
@@ -25,10 +29,9 @@ document.addEventListener("DOMContentLoaded", () => {
       landValues.sirsaiValue +
       landValues.sQftValue;
 
-    let onlyLand = Math.round(result);
-
-    let addVal = result + valuation;
-    let final = Math.floor(addVal);
+    const onlyLand = Math.round(result);
+    const addVal = result + valuation;
+    const final = Math.floor(addVal);
 
     eStamp = (final * deedPercentages.percenOfEstamp) / 100;
 
@@ -44,17 +47,11 @@ document.addEventListener("DOMContentLoaded", () => {
       registationFee = 10000;
     }
 
-    updateDOM(
-      landValues,
-      onlyLand,
-      valuation,
-      totalEstampValue,
-      registationFee
-    );
+    const displayValues = updateDOM(landValues, onlyLand, valuation, totalEstampValue, registationFee);
 
-    let landValCheck = parseInt(perKanalRate.value) || 0;
+    const landValCheck = parseInt(perKanalRate.value, 10) || 0;
 
-    if (landValCheck > 0 && typeOfDeed.value != "rent") {
+    if (landValCheck > 0) {
       popupContainer.style.display = "flex";
       backgroundOverlay.style.display = "block";
       setTimeout(() => {
@@ -63,6 +60,21 @@ document.addEventListener("DOMContentLoaded", () => {
         backgroundOverlay.style.setProperty("opacity", "1");
         backgroundOverlay.style.setProperty("visibility", "visible");
       }, 300);
+
+      saveCalculationLog({
+        deedType: typeOfDeed.value,
+        gender: gender.value,
+        inputs: {
+          perKanalRate: parseFloat(perKanalRate.value) || 0,
+          kanal: parseFloat(kanal.value) || 0,
+          marla: parseFloat(marla.value) || 0,
+          sirsai: parseFloat(sirsai.value) || 0,
+          sqft: parseFloat(sQft.value) || 0,
+          valuation,
+          serviceCharge: parseFloat(document.getElementById("ServiceCharges").value) || 0,
+        },
+        results: displayValues,
+      });
     } else {
       perKanalRate.focus();
       window.scrollTo({
@@ -71,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   });
-  //Function to calculate the land values
+
   function calculateLandValues() {
     let kanalValue = 0;
     let marlaValue = 0;
@@ -105,30 +117,29 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  //Function for Getting the Percentage
-  function getDeedPercentages(typeOfDeed, gender) {
+  function getDeedPercentages(type, selectedGender) {
     let percenOfEstamp = 0.0;
     let percenOfReg = 0.0;
 
-    if (typeOfDeed === "sale") {
-      if (gender === "Male") {
+    if (type === "sale") {
+      if (selectedGender === "Male") {
         percenOfEstamp = 7;
         percenOfReg = 1.2;
-      } else if (gender === "Female") {
+      } else if (selectedGender === "Female") {
         percenOfEstamp = 3;
         percenOfReg = 1.2;
-      } else if (gender === "Both") {
+      } else if (selectedGender === "Both") {
         percenOfEstamp = 5;
         percenOfReg = 1.2;
       }
-    } else if (typeOfDeed === "gift") {
-      if (gender === "Male") {
+    } else if (type === "gift") {
+      if (selectedGender === "Male") {
         percenOfEstamp = 7;
         percenOfReg = 0.5;
-      } else if (gender === "Female") {
+      } else if (selectedGender === "Female") {
         percenOfEstamp = 3;
         percenOfReg = 0.5;
-      } else if (gender === "Both") {
+      } else if (selectedGender === "Both") {
         percenOfEstamp = 5;
         percenOfReg = 0.5;
       }
@@ -140,56 +151,49 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   }
 
-  //Function to update the DOM with calculated values
-  function updateDOM(
-    landValues,
-    onlyLand,
-    valuation,
-    totalEstampValue,
-    registationFee
-  ) {
+  function updateDOM(landValues, onlyLand, currentValuation, totalEstampValue, registationFee) {
     document.getElementById("kanalOutput").innerText = kanal.value || 0;
     document.getElementById("marlaOutput").innerText = marla.value || 0;
     document.getElementById("sirsaiOutput").innerText = sirsai.value || 0;
     document.getElementById("SqftOutput").innerText = sQft.value || 0;
     const sC = document.getElementById("ServiceCharges");
-    let serviceCharge = parseFloat(sC.value) || 0;
+    const serviceCharge = parseFloat(sC.value) || 0;
 
-    if (isNaN(valuation)) {
-      valuation = 0;
+    if (isNaN(currentValuation)) {
+      currentValuation = 0;
     }
-    let roundStamp = roundToNearestTen(totalEstampValue);
-    let totalCostOfLand = formatNumberWithCommas(onlyLand);
-    let finalEstamp = formatNumberWithCommas(roundStamp);
-    let regFeeInt = roundToNearestTen(registationFee);
-    let totalResgitationFee = formatNumberWithCommas(regFeeInt);
+    const roundStamp = roundToNearestTen(totalEstampValue);
+    const totalCostOfLand = formatNumberWithCommas(onlyLand);
+    const finalEstamp = formatNumberWithCommas(roundStamp);
+    const regFeeInt = roundToNearestTen(registationFee);
+    const totalResgitationFee = formatNumberWithCommas(regFeeInt);
 
-    let totalAmountToBePaid = regFeeInt + roundStamp + serviceCharge;
-    let govtRate = parseInt(perKanalRate.value) || 0;
+    const totalAmountToBePaid = regFeeInt + roundStamp + serviceCharge;
+    const govtRate = parseInt(perKanalRate.value, 10) || 0;
 
     document.getElementById("TotatCostLand").innerText = totalCostOfLand;
-    document.getElementById("valuation").innerText =
-      formatNumberWithCommas(valuation);
-    document.getElementById("finalEstamp").innerText =
-      typeOfDeed.value === "gift" ? "exempt" : finalEstamp;
-    document.getElementById("govt-rate").innerText =
-      formatNumberWithCommas(govtRate);
+    document.getElementById("valuation").innerText = formatNumberWithCommas(currentValuation);
+    document.getElementById("finalEstamp").innerText = typeOfDeed.value === "gift" ? "exempt" : finalEstamp;
+    document.getElementById("govt-rate").innerText = formatNumberWithCommas(govtRate);
     document.getElementById("Registration").innerText = totalResgitationFee;
-    document.getElementById("consideration").innerText = formatNumberWithCommas(
-      onlyLand + valuation
-    );
-    document.getElementById("Charge").innerText =
-      formatNumberWithCommas(serviceCharge);
-    document.getElementById("totalAmountPaid").innerHTML =
-      formatNumberWithCommas(totalAmountToBePaid);
+    document.getElementById("consideration").innerText = formatNumberWithCommas(onlyLand + currentValuation);
+    document.getElementById("Charge").innerText = formatNumberWithCommas(serviceCharge);
+    document.getElementById("totalAmountPaid").innerHTML = formatNumberWithCommas(totalAmountToBePaid);
+
+    return {
+      onlyLand,
+      valuation: currentValuation,
+      estamp: roundStamp,
+      registrationFee: regFeeInt,
+      totalAmountToBePaid,
+      calculatedLandValues: landValues,
+    };
   }
 
-  //Function to get the Ten if the number is near to Ten
   function roundToNearestTen(number) {
     return Math.ceil(number / 10) * 10;
   }
 
-  //Function for comma in Indian Currency
   function formatNumberWithCommas(number) {
     return number
       .toLocaleString("en-IN", {
@@ -213,15 +217,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-//Testing new Things here
 const shareBtn = document.getElementById("shareBtn");
 shareBtn.addEventListener("click", shareTableInfo);
 
 function shareTableInfo() {
-  const tableInfo = getTableInfo(); // Get the information from the tables
+  const tableInfo = getTableInfo();
 
   if (navigator.share) {
-    // Check if the Web Share API is supported
     navigator
       .share({
         title: "Table Information",
@@ -235,7 +237,6 @@ function shareTableInfo() {
 }
 
 function getTableInfo() {
-  // Get the necessary values from the DOM
   const kanalValue = document.getElementById("kanalOutput").innerText;
   const marlaValue = document.getElementById("marlaOutput").innerText;
   const sirsaiValue = document.getElementById("sirsaiOutput").innerText;
@@ -250,7 +251,6 @@ function getTableInfo() {
   const totalAmountPaid = document.getElementById("totalAmountPaid").innerText;
   const typeOfDeed = document.getElementById("typeOfDeed").value;
 
-  // Construct the table information string
   const tableInfo = ` 
   *FINAL VALUATION SUMMARY*
   Type : ${typeOfDeed} Deed
@@ -276,4 +276,21 @@ function getTableInfo() {
   `;
 
   return tableInfo;
+}
+
+async function saveCalculationLog(logPayload) {
+  try {
+    await fetch("/api/logs", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        ...logPayload,
+        calculatedBy: navigator.userAgent || "Unknown User",
+      }),
+    });
+  } catch (error) {
+    console.error("Unable to save calculation log", error);
+  }
 }

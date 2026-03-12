@@ -308,3 +308,31 @@ select:focus {
     font-size: 0.85rem;
   }
 }
+
+.logs-section {
+  gap: 1rem;
+}
+
+.logs-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logs-table-wrap {
+  overflow: auto;
+  width: 100%;
+}
+
+#logsTable {
+  width: 100%;
+  min-width: 920px;
+}
+
+#logsTable pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.78rem;
+}
